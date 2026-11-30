@@ -66,7 +66,6 @@ class Horde_Mime_Viewer_Smil extends Horde_Mime_Viewer_Base
         xml_set_element_handler($this->_parser, '_startElement', '_endElement');
         xml_set_character_data_handler($this->_parser, '_defaultHandler');
         xml_parse($this->_parser, $this->_mimepart->getContents(), true);
-        xml_parser_free($this->_parser);
 
         return $this->_renderReturn(
             $this->_content,

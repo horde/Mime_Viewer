@@ -1,4 +1,14 @@
 ---
+3.0.2:
+  api: 3.0.2
+  state:
+    release: stable
+    api: stable
+  date: 2026-12-07
+  license:
+    identifier: LGPL-2.1-only
+    uri: https://spdx.org/licenses/LGPL-2.1-only.html
+  notes: 'security: bypassing HTML filter with crafted UTF-7'
 3.0.1:
   api: 3.0.1
   state:

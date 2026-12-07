@@ -58,7 +58,7 @@ class Horde_Mime_Viewer_Richtext extends Horde_Mime_Viewer_Base
     {
         return $this->_renderFullReturn($this->_renderReturn(
             $this->_toHTML(),
-            'text/html; charset=' . $this->_mimepart->getCharset()
+            'text/html; charset=UTF-8'
         ));
     }
 
@@ -70,7 +70,7 @@ class Horde_Mime_Viewer_Richtext extends Horde_Mime_Viewer_Base
     protected function _renderInline()
     {
         return $this->_renderReturn(
-            Horde_String::convertCharset($this->_toHTML(), $this->_mimepart->getCharset(), 'UTF-8'),
+            $this->_toHTML(),
             'text/html; charset=UTF-8'
         );
     }
@@ -82,7 +82,7 @@ class Horde_Mime_Viewer_Richtext extends Horde_Mime_Viewer_Base
      */
     protected function _toHTML()
     {
-        $text = trim($this->_mimepart->getContents());
+        $text = trim(Horde_String::convertCharset($this->_mimepart->getContents(), $this->_mimepart->getCharset(), 'UTF-8'));
         if ($text == '') {
             return [];
         }
@@ -105,7 +105,7 @@ class Horde_Mime_Viewer_Richtext extends Horde_Mime_Viewer_Base
         $text = str_ireplace(['<lt>', "\r\n"], ['&lt;', ' '], $text);
 
         /* We try to protect against bad stuff here. */
-        $text = @htmlspecialchars($text, ENT_QUOTES, $this->_mimepart->getCharset());
+        $text = @htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
 
         /* <nl> becomes a newline (<br />);
          * <np> becomes a paragraph break (<p />). */

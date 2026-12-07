@@ -61,10 +61,11 @@ class Horde_Mime_Viewer_Smil extends Horde_Mime_Viewer_Base
         $this->_content = '';
 
         /* Create a new parser and set its default properties. */
+        /* TODO (FRAMEWORK_7_0): SMIL documents are small; replace the
+         * callback-based xml_parser with the Dom\XMLDocument API. */
         $this->_parser = xml_parser_create();
-        xml_set_object($this->_parser, $this);
-        xml_set_element_handler($this->_parser, '_startElement', '_endElement');
-        xml_set_character_data_handler($this->_parser, '_defaultHandler');
+        xml_set_element_handler($this->_parser, $this->_startElement(...), $this->_endElement(...));
+        xml_set_character_data_handler($this->_parser, $this->_defaultHandler(...));
         xml_parse($this->_parser, $this->_mimepart->getContents(), true);
 
         return $this->_renderReturn(

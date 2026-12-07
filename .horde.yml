@@ -42,9 +42,6 @@ dependencies:
       dom: '*'
       libxml: '*'
       xsl: '*'
-  dev:
-    composer:
-      horde/test: ^3
 vendor: horde
 keywords:
   - mime

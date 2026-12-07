@@ -49,7 +49,7 @@ class Horde_Mime_Viewer_Enriched extends Horde_Mime_Viewer_Base
     {
         return $this->_renderReturn(
             '<html><body>' . $this->_toHTML(false) . '</body></html>',
-            'text/html; charset=' . $this->_mimepart->getCharset()
+            'text/html; charset=UTF-8'
         );
     }
 
@@ -61,7 +61,7 @@ class Horde_Mime_Viewer_Enriched extends Horde_Mime_Viewer_Base
     protected function _renderInline()
     {
         return $this->_renderReturn(
-            Horde_String::convertCharset($this->_toHTML(true), $this->_mimepart->getCharset(), 'UTF-8'),
+            $this->_toHTML(true),
             'text/html; charset=UTF-8'
         );
     }
@@ -75,7 +75,7 @@ class Horde_Mime_Viewer_Enriched extends Horde_Mime_Viewer_Base
      */
     protected function _toHTML($inline)
     {
-        $text = trim($this->_mimepart->getContents());
+        $text = trim(Horde_String::convertCharset($this->_mimepart->getContents(), $this->_mimepart->getCharset(), 'UTF-8'));
         if (!strlen($text)) {
             return [];
         }
@@ -130,7 +130,7 @@ class Horde_Mime_Viewer_Enriched extends Horde_Mime_Viewer_Base
         $text = preg_replace(array_keys($replace), array_values($replace), $text);
 
         // We try to protect against bad stuff here.
-        $text = @htmlspecialchars($text, ENT_QUOTES, $this->_mimepart->getCharset());
+        $text = @htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
 
         // Now convert the known tags to html. Try to remove any tag
         // parameters to stop people from trying to pull a fast one

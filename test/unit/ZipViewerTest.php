@@ -22,6 +22,7 @@ class ZipViewerTest extends TestCase
         ]);
 
         $part = new Horde_Mime_Part();
+        $part->setMimeId('1');
         $part->setType('application/zip');
         $part->setName('test.zip');
         $part->setContents($archive);

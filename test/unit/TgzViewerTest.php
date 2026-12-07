@@ -22,6 +22,7 @@ class TgzViewerTest extends TestCase
         ]);
 
         $part = new Horde_Mime_Part();
+        $part->setMimeId('1');
         $part->setType('application/x-tar');
         $part->setName('test.tar');
         $part->setContents($archive);

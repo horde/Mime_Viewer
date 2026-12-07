@@ -18,6 +18,7 @@ class RichtextUtf7EscapeTest extends TestCase
     public function testUtf7IsEscaped(): void
     {
         $part = new Horde_Mime_Part();
+        $part->setMimeId('1');
         $part->setType('text/richtext');
         $part->setCharset('utf-7');
         $part->setContents(self::PAYLOAD);

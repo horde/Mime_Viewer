@@ -31,6 +31,7 @@ class RarViewerTest extends TestCase
             ]);
 
         $part = new Horde_Mime_Part();
+        $part->setMimeId('1');
         $part->setType('application/x-rar-compressed');
         $part->setName('archive.rar');
         $part->setContents('dummy rar content');

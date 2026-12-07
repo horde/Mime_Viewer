@@ -22,12 +22,15 @@
         "php": "^8.2",
         "horde/browser": "^3",
         "horde/compress": "^3",
+        "horde/date": "^3",
         "horde/exception": "^3",
+        "horde/http": "^3",
         "horde/mime": "^3",
         "horde/text_filter": "^3",
         "horde/text_flowed": "^3",
         "horde/util": "^3",
         "horde/translation": "^3",
+        "psr/log": "^3",
         "ext-xml": "*"
     },
     "require-dev": {},
@@ -40,6 +43,9 @@
     "autoload": {
         "psr-0": {
             "Horde_Mime_Viewer": "lib/"
+        },
+        "psr-4": {
+            "Horde\\Mime\\Viewer\\": "src/"
         }
     },
     "autoload-dev": {

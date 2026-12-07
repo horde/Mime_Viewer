@@ -11,24 +11,26 @@
             "role": "lead"
         }
     ],
-    "time": "2026-11-13",
+    "keywords": [
+        "mime",
+        "render"
+    ],
+    "time": "2026-12-07",
     "repositories": [],
     "require": {
-        "horde/horde-installer-plugin": "dev-FRAMEWORK_6_0 || ^3 || ^2",
+        "horde/horde-installer-plugin": "^3 || ^2",
         "php": "^8.2",
-        "horde/browser": "^3 || dev-FRAMEWORK_6_0",
-        "horde/compress": "^3 || dev-FRAMEWORK_6_0",
-        "horde/exception": "^3 || dev-FRAMEWORK_6_0",
-        "horde/mime": "^3 || dev-FRAMEWORK_6_0",
-        "horde/text_filter": "^3 || dev-FRAMEWORK_6_0",
-        "horde/text_flowed": "^3 || dev-FRAMEWORK_6_0",
-        "horde/util": "^3 || dev-FRAMEWORK_6_0",
-        "horde/translation": "^3 || dev-FRAMEWORK_6_0",
+        "horde/browser": "^3",
+        "horde/compress": "^3",
+        "horde/exception": "^3",
+        "horde/mime": "^3",
+        "horde/text_filter": "^3",
+        "horde/text_flowed": "^3",
+        "horde/util": "^3",
+        "horde/translation": "^3",
         "ext-xml": "*"
     },
-    "require-dev": {
-        "horde/test": "^3 || dev-FRAMEWORK_6_0"
-    },
+    "require-dev": {},
     "suggest": {
         "mikepultz/netdns2": "^2.0",
         "ext-dom": "*",
@@ -42,17 +44,12 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Horde\\Mime\\Viewer\\Test\\": "test/"
+            "Horde\\Mime\\Viewer\\Test\\": "test/unit/"
         }
     },
     "config": {
         "allow-plugins": {
             "horde/horde-installer-plugin": true
-        }
-    },
-    "extra": {
-        "branch-alias": {
-            "dev-FRAMEWORK_6_0": "3.x-dev"
         }
     }
 }

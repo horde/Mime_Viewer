@@ -46,7 +46,9 @@ dependencies:
     composer:
       horde/test: ^3
 vendor: horde
-keywords: []
+keywords:
+  - mime
+  - render
 ci-platform:
   '8.0':
     - php: '>=8.1'

@@ -52,4 +52,20 @@ class MarkupViewerTest extends TestCase
         self::assertStringContainsString('font-style: italic', $result->parts['1']->data);
         self::assertStringNotContainsString('<script>', $result->parts['1']->data);
     }
+
+    public function testEnrichedTextMapsSixteenBitColorChannels(): void
+    {
+        $viewer = new MarkupViewer(new EnrichedTextFormatter(
+            new HordeCharsetConverter(),
+            new HordeTextFilter(),
+        ));
+        $part = new Part(
+            headers: (new HeaderCollection())->withRaw('Content-Type', 'text/enriched; charset=UTF-8'),
+            body: '<color><param>FFFF,0000,0000</param>red</color>',
+        );
+
+        $result = $viewer->render(new RenderRequest($part, RenderMode::Inline));
+
+        self::assertStringContainsString('color: #FF0000', $result->parts['1']->data);
+    }
 }

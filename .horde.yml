@@ -27,7 +27,6 @@ dependencies:
     composer:
       horde/browser: ^3
       horde/compress: ^3
-      horde/date: ^3
       horde/exception: ^3
       horde/http: ^3
       horde/mime: ^3
@@ -35,7 +34,6 @@ dependencies:
       horde/text_flowed: ^3
       horde/util: ^3
       horde/translation: ^3
-      psr/log: ^3
     ext:
       xml: '*'
   optional:

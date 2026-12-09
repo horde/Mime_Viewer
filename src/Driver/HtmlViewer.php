@@ -62,6 +62,8 @@ final readonly class HtmlViewer implements Driver
             $request->part->bodyString(),
             $charset,
             $options->noPrefetch,
+            stripStyles: $request->mode === RenderMode::Inline,
+            stripStyleAttributes: false,
         );
         $document = new DOMDocument('1.0', 'UTF-8');
         if (!$document->loadHTML(

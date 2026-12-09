@@ -98,7 +98,7 @@ final readonly class EnrichedTextFormatter implements MarkupTextFormatter
     private function colorize(array $colors): string
     {
         for ($i = 1; $i < 4; $i++) {
-            $colors[$i] = sprintf('%02X', round(hexdec($colors[$i]) / 255));
+            $colors[$i] = sprintf('%02X', intdiv((int) hexdec($colors[$i]), 257));
         }
 
         return '<span style="color: #' . $colors[1] . $colors[2] . $colors[3] . '">' . $colors[4] . '</span>';

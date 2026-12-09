@@ -17,12 +17,23 @@ final readonly class HordeHtmlSanitizer implements HtmlSanitizer
         private TextFilter $textFilter,
     ) {}
 
-    public function sanitize(string $html, string $charset, bool $noPrefetch): string
-    {
+    public function sanitize(
+        string $html,
+        string $charset,
+        bool $noPrefetch,
+        bool $stripStyles = true,
+        bool $stripStyleAttributes = true,
+    ): string {
         $cleaned = $this->textFilter->filter($html, 'Cleanhtml', [
             'charset' => $charset,
         ]);
 
-        return (new HordeXssFilter())->sanitize($cleaned, $charset, $noPrefetch);
+        return (new HordeXssFilter())->sanitize(
+            $cleaned,
+            $charset,
+            $noPrefetch,
+            $stripStyles,
+            $stripStyleAttributes,
+        );
     }
 }

@@ -68,6 +68,50 @@ class HtmlViewerTest extends TestCase
         self::assertStringContainsString('hello', $result->parts['1']->data);
     }
 
+    public function testFullModeKeepsStyleBlocksAndStyleAttributes(): void
+    {
+        $part = new Part(
+            headers: (new HeaderCollection())->withRaw('Content-Type', 'text/html; charset=UTF-8'),
+            body: '<html><head><style>p{color:red}</style></head><body><p style="font-weight:bold">styled</p></body></html>',
+        );
+
+        $result = $this->createViewer()->render(new RenderRequest($part, RenderMode::Full));
+
+        self::assertStringContainsString('<style', $result->parts['1']->data);
+        self::assertStringContainsString('font-weight:bold', $result->parts['1']->data);
+    }
+
+    public function testInlineModeKeepsStyleAttributesButDropsStyleBlocks(): void
+    {
+        $part = new Part(
+            headers: (new HeaderCollection())->withRaw('Content-Type', 'text/html; charset=UTF-8'),
+            body: '<html><head><style>p{color:red}</style></head><body><p style="font-weight:bold">styled</p></body></html>',
+        );
+
+        $result = $this->createViewer()->render(new RenderRequest($part, RenderMode::Inline));
+
+        self::assertStringNotContainsString('<style', $result->parts['1']->data);
+        self::assertStringContainsString('font-weight:bold', $result->parts['1']->data);
+    }
+
+    public function testNoPrefetchOptionEmitsDnsPrefetchControlMeta(): void
+    {
+        $part = new Part(
+            headers: (new HeaderCollection())->withRaw('Content-Type', 'text/html; charset=UTF-8'),
+            body: '<p>hello</p>',
+        );
+        $request = new RenderRequest(
+            $part,
+            RenderMode::Full,
+            options: new HtmlViewerOptions(noPrefetch: true),
+        );
+
+        $result = $this->createViewer()->render($request);
+
+        self::assertStringContainsString('http-equiv="x-dns-prefetch-control"', $result->parts['1']->data);
+        self::assertStringContainsString('content="off"', $result->parts['1']->data);
+    }
+
     private function createViewer(): HtmlViewer
     {
         return new HtmlViewer(

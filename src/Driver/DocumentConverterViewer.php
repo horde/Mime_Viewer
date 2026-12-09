@@ -17,12 +17,14 @@ use Horde\Mime\Viewer\RenderMode;
 use Horde\Mime\Viewer\RenderRequest;
 use Horde\Mime\Viewer\RenderResult;
 use Horde\Mime\Viewer\RenderedPart;
+use Horde\Mime\Viewer\Support\HtmlSanitizer;
 
 final readonly class DocumentConverterViewer implements Driver
 {
     public function __construct(
         private DocumentConverter $converter,
         private DocumentFormat $format,
+        private HtmlSanitizer $sanitizer,
     ) {}
 
     public function capabilities(): DriverCapabilities
@@ -36,9 +38,15 @@ final readonly class DocumentConverterViewer implements Driver
             throw new UnsupportedRenderModeException('Document conversion only supports full rendering.');
         }
 
+        $html = $this->sanitizer->sanitize(
+            $this->converter->toHtml($request->part->bodyString(), $this->format),
+            'UTF-8',
+            false,
+        );
+
         return RenderResult::forPart(new RenderedPart(
             $request->mimeId,
-            $this->converter->toHtml($request->part->bodyString(), $this->format),
+            $html,
             'text/html; charset=UTF-8',
         ));
     }

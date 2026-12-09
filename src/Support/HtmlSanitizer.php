@@ -13,5 +13,11 @@ namespace Horde\Mime\Viewer\Support;
 
 interface HtmlSanitizer
 {
-    public function sanitize(string $html, string $charset, bool $noPrefetch): string;
+    public function sanitize(
+        string $html,
+        string $charset,
+        bool $noPrefetch,
+        bool $stripStyles = true,
+        bool $stripStyleAttributes = true,
+    ): string;
 }

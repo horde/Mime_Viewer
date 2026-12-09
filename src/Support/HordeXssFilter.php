@@ -19,10 +19,17 @@ use Horde\Util\Domhtml;
 
 final class HordeXssFilter extends Xss
 {
-    public function sanitize(string $html, string $charset, bool $noPrefetch): string
-    {
+    public function sanitize(
+        string $html,
+        string $charset,
+        bool $noPrefetch,
+        bool $stripStyles = true,
+        bool $stripStyleAttributes = true,
+    ): string {
         $this->params['charset'] = $charset;
         $this->params['noprefetch'] = $noPrefetch;
+        $this->params['strip_styles'] = $stripStyles;
+        $this->params['strip_style_attributes'] = $stripStyleAttributes;
         $dom = new Domhtml($html, $charset);
 
         // The upstream iterator yields its DOMDocument before the DOM nodes.
@@ -38,7 +45,7 @@ final class HordeXssFilter extends Xss
         if ($noPrefetch) {
             $meta = $dom->dom->createElement('meta');
             $meta->setAttribute('http-equiv', 'x-dns-prefetch-control');
-            $meta->setAttribute('value-equiv', 'off');
+            $meta->setAttribute('content', 'off');
             $dom->getHead()->appendChild($meta);
         }
 
